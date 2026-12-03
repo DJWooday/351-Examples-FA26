@@ -26,7 +26,7 @@ syscall
 
 fib:
 move $fp $sp
-addi $sp $sp -8
+addi $sp $sp -12
 sw $ra 4($sp)
 sw $a0 0($sp)
 #sw $ra -4($fp)
@@ -35,7 +35,17 @@ sw $a0 0($sp)
 beq $a0 $zero fib_0 # if it's 0, branch to return 0
 beq $a0 1 fib_1
 
+addi $a0 $a0 -1 # call fib(n-1)
+jal fib
 
+lw $a0 0($sp) # get n back
+sw $v0 8($sp) # save result of fib(n-1)
+
+addi $a0 $a0 -2
+jal fib
+
+lw $t0 8($sp)
+add $v0 $v0 $t0
 
 j fibReturn
 fib_0:
@@ -49,7 +59,6 @@ j fibReturn
 fibReturn:
 
 lw $ra 4($sp)
-lw $a0 0($sp)
-addi $sp $sp 8
+addi $sp $sp 12
 #move $sp $fp
 jr $ra
