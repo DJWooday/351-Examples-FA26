@@ -5,8 +5,8 @@ li $s0 3 # load x = 3
 
 addi $sp $sp -4 # make room for 1 word
 sw $s0 0($sp)
-move $a0 $s0
-jal fact
+move $a0 $s0 # step 1
+jal fact # step 2
 lw $s0 0($sp)
 addi $sp $sp 4
 
